@@ -7,41 +7,37 @@ function mergeSort(array) {
   // base case: if only one number, quit
   if (array.length <= 1) return array;
 
-  let mid = Math.floor(array.length / 2);
+  const mid = Math.floor(array.length / 2);
 
   // sort the left half of the array
-  const leftSubset = array.slice(0, mid);
-  const sortedLeft = mergeSort(leftSubset);
+  const sortedLeft = mergeSort(array.slice(0, mid));
 
   // sort the right half of the array
-  const rightSubset = array.slice(mid);
-  const sortedRight = mergeSort(rightSubset);
+  const sortedRight = mergeSort(array.slice(mid));
 
   // merge the two halves together
-
-  const unsorted = sortedLeft.concat(sortedRight);
-
   const mergedArray = [];
   let leftPointer = 0;
-  let rightPointer = sortedLeft.length;
+  let rightPointer = 0;
 
-  while (leftPointer < mid || rightPointer < array.length) {
-    // if left side is empty
-    if (leftPointer >= mid) {
-      return mergedArray.concat(unsorted.slice(rightPointer));
-    }
-    if (rightPointer >= array.length) {
-      return mergedArray.concat(unsorted.slice(leftPointer, mid));
-    }
-
-    if (unsorted[leftPointer] <= unsorted[rightPointer]) {
-      mergedArray.push(unsorted[leftPointer]);
-      leftPointer++;
-    } else if (unsorted[leftPointer] > unsorted[rightPointer]) {
-      mergedArray.push(unsorted[rightPointer]);
-      rightPointer++;
+  // merge until one array is exhausted
+  while (leftPointer < sortedLeft.length && rightPointer < sortedRight.length) {
+    if (sortedLeft[leftPointer] <= sortedRight[rightPointer]) {
+      mergedArray.push(sortedLeft[leftPointer++]);
+    } else {
+      mergedArray.push(sortedRight[rightPointer++]);
     }
   }
+
+  // add remaining elements (only one of these loops will run)
+  while (leftPointer < sortedLeft.length) {
+    mergedArray.push(sortedLeft[leftPointer++]);
+  }
+
+  while (rightPointer < sortedRight.length) {
+    mergedArray.push(sortedRight[rightPointer++]);
+  }
+
   return mergedArray;
 }
 
